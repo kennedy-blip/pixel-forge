@@ -1,0 +1,2 @@
+export function encodeShareCode(project){const bytes=new TextEncoder().encode(JSON.stringify(project));let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return 'PIXEL-SPRITE://v1:'+btoa(binary).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');}
+export function decodeShareCode(code){const raw=code.replace('PIXEL-SPRITE://v1:','').replaceAll('-','+').replaceAll('_','/');const binary=atob(raw);return JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));}

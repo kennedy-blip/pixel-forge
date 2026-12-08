@@ -1,0 +1,1 @@
+export function createBootstrapPackage(){const note='PIXEL FORGE ANDROID BOOTSTRAP\nThis is not an installable Android APK. The native APK is produced by the GitHub Actions Android build. Download the verified pixel-forge.apk artifact from the latest successful workflow or GitHub Release.\n';return new Blob([note],{type:'text/plain'});}

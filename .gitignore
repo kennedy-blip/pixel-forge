@@ -1,0 +1,9 @@
+node_modules
+dist
+.env*
+.DS_Store
+coverage
+android/.gradle
+android/local.properties
+*.keystore
+*.jks

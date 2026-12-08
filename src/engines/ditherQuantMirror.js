@@ -1,0 +1,3 @@
+import {bayerMatrix} from './pixelTools.js';
+export function floydSteinberg(gray,width,height){const a=Float32Array.from(gray),out=new Uint8Array(a.length);for(let y=0;y<height;y++)for(let x=0;x<width;x++){const i=y*width+x,old=a[i],v=old<128?0:255;out[i]=v;const e=old-v;if(x+1<width)a[i+1]+=e*7/16;if(y+1<height){if(x)a[i+width-1]+=e*3/16;a[i+width]+=e*5/16;if(x+1<width)a[i+width+1]+=e/16;}}return out;}
+export function orderedDither(gray,width,height,size=4){const b=bayerMatrix(size),out=new Uint8Array(gray.length);for(let y=0;y<height;y++)for(let x=0;x<width;x++)out[y*width+x]=gray[y*width+x]>(b[y%size][x%size]+.5)*255/(size*size)?1:0;return out;}
